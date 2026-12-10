@@ -1,0 +1,18 @@
+RESUWAY BACKEND — LOCAL WINDOWS STARTUP
+
+1. Open PowerShell in this backend directory (the directory containing requirements.txt).
+2. Create and activate a virtual environment:
+   py -3.12 -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+3. Install dependencies:
+   python -m pip install --upgrade pip
+   pip install -r requirements.txt
+4. Copy .env.example to .env and fill in real service credentials.
+5. Start the API:
+   python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+6. Open http://127.0.0.1:8000/docs
+
+IMPORTANT DATABASE SAFETY NOTICE
+The supplied Alembic history currently reports two heads. Do NOT run `alembic upgrade head` or stamp/merge revisions against a production database until the migration graph has been reconciled against the actual Supabase alembic_version state and schema. Back up the database first.
+
+The API starts only after required Python dependencies and configuration are present. Live Supabase, AI, email, storage and Razorpay workflows require valid external credentials and provider-side setup.
